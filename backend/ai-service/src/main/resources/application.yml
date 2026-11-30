@@ -4,18 +4,38 @@ server:
 spring:
   application:
     name: ai-service
+  config:
+    import:
+      - optional:file:../../.env[.properties]
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
   threads:
     virtual:
       enabled: true
 
 app:
+  core-service-url: ${CORE_SERVICE_URL:http://localhost:8081}
   gemini:
     api-key: ${GEMINI_API_KEY:}
-    model: gemini-2.5-flash
+    model: ${GEMINI_MODEL:gemini-4-hydrogen}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      geminiLlm:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+        permittedNumberOfCallsInHalfOpenState: 2
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info,prometheus
-
+  health:
+    circuitbreakers:
+      enabled: true

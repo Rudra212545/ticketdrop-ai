@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import DashboardLayout, { type SidebarNavItem } from '../components/DashboardLayout';
 import VenueQrScanner from '../components/VenueQrScanner';
+import AiPricingCopilot from '../components/AiPricingCopilot';
 import { apiClient } from '../lib/api';
 import type { OrganizerSummary } from '../types/auth';
 import {
@@ -58,7 +59,7 @@ const COLOR_SWATCHES: { code: TierColorCode; bg: string; label: string }[] = [
 ];
 
 export default function AdminPortal() {
-  const [activeNav, setActiveNav] = useState<'overview' | 'events' | 'scanner'>('overview');
+  const [activeNav, setActiveNav] = useState<'overview' | 'events' | 'scanner' | 'ai-pricing'>('overview');
   const [showBuilder, setShowBuilder] = useState(false);
   const [editingEvent, setEditingEvent] = useState<EventSummary | null>(null);
   const [editTitle, setEditTitle] = useState('');
@@ -300,7 +301,7 @@ export default function AdminPortal() {
     { id: 'overview', label: 'Studio Overview', icon: LayoutDashboard },
     { id: 'events', label: 'Events & Seat Maps', icon: CalendarPlus, badge: events.length },
     { id: 'scanner', label: 'Venue QR Scanner', icon: QrCode },
-    { id: 'ai-pricing', label: 'AI Pricing Co-Pilot', icon: Sparkles, badge: 'Phase 4', disabled: true },
+    { id: 'ai-pricing', label: 'AI Pricing Co-Pilot', icon: Sparkles },
   ];
 
   const handleCreateSubmit = (e: FormEvent) => {
@@ -321,7 +322,7 @@ export default function AdminPortal() {
       pageSubtitle="Create flash-sale drops, manage seat maps, and optimize pricing with AI Co-Pilot"
       navItems={navItems}
       activeNav={activeNav}
-      onSelectNav={(id) => setActiveNav(id as 'overview' | 'events' | 'scanner')}
+      onSelectNav={(id) => setActiveNav(id as 'overview' | 'events' | 'scanner' | 'ai-pricing')}
     >
       {toast && (
         <div className="animate-slide-reveal fixed right-4 bottom-6 z-50 w-[calc(100vw-2rem)] max-w-sm">
@@ -1482,6 +1483,14 @@ export default function AdminPortal() {
           {/* Venue Gate QR Scanner Tab */}
           {activeNav === 'scanner' && (
             <VenueQrScanner
+              events={events}
+              onErrorNotice={(msg) => showNotice(msg, 'error')}
+            />
+          )}
+
+          {/* Organizer AI Pricing Co-Pilot Tab */}
+          {activeNav === 'ai-pricing' && (
+            <AiPricingCopilot
               events={events}
               onErrorNotice={(msg) => showNotice(msg, 'error')}
             />

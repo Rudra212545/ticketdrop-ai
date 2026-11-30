@@ -29,6 +29,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import BrandLogo from '../components/BrandLogo';
+import DropBotWidget from '../components/AiConciergePanel';
 import { apiClient } from '../lib/api';
 import {
   formatRupees,
@@ -1557,6 +1558,9 @@ export default function UserPortal() {
           </div>
         </div>
       )}
+
+      {/* Floating Bottom-Right DropBot AI Concierge Widget */}
+      <DropBotWidget />
     </div>
   );
 }

@@ -177,6 +177,49 @@ export interface OutboxSummaryResponse {
   recentEvents: OutboxEventResponse[];
 }
 
+export interface ConciergeEventPick {
+  id: string;
+  title: string;
+  city: string;
+  venueName: string;
+  category: string;
+  seatingMode: SeatingMode;
+  minPricePaise: number;
+  availableSeats: number;
+  totalSeats: number;
+  eventStartAt: string;
+  reason: string;
+}
+
+export interface ConciergeResponse {
+  reply: string;
+  recommendedEvents: ConciergeEventPick[];
+  engineMode: string;
+  circuitState: string;
+}
+
+export interface TierPricingAdvice {
+  tierName: string;
+  currentPricePaise: number;
+  suggestedPricePaise: number;
+  sellThroughPct: number;
+  availableSeats: number;
+  totalSeats: number;
+  recommendation: string;
+}
+
+export interface PricingCopilotResponse {
+  eventId: string;
+  eventTitle: string;
+  overallSellThroughPct: number;
+  demandLevel: string;
+  summary: string;
+  actionItems: string[];
+  tierAdvice: TierPricingAdvice[];
+  engineMode: string;
+  circuitState: string;
+}
+
 export function formatRupees(paise: number): string {
   return `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 }
