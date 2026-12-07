@@ -10,6 +10,7 @@ import EventBookingPage from './pages/EventBookingPage';
 import AdminPortal from './pages/AdminPortal';
 import SuperAdminPortal from './pages/SuperAdminPortal';
 import AccountSettingsPage from './pages/AccountSettingsPage';
+import ColdStartBanner from './components/ColdStartBanner';
 import type { Role } from './types/auth';
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
+        <ColdStartBanner />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<AuthPage />} />
