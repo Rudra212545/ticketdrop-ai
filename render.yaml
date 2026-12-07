@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: ticketdrop-core-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile.core
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL_ENABLED
+        value: "false"
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: ticketdrop-ai-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile.ai
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: CORE_SERVICE_URL
+        value: https://ticketdrop-core-service.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+
+  - type: web
+    name: ticketdrop-api-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile.gateway
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: CORE_SERVICE_URL
+        value: https://ticketdrop-core-service.onrender.com
+      - key: AI_SERVICE_URL
+        value: https://ticketdrop-ai-service.onrender.com
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL_ENABLED
+        value: "false"

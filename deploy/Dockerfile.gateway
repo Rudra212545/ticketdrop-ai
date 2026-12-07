@@ -1,0 +1,22 @@
+# Render Free Tier (512 MB RAM) — API Gateway
+FROM eclipse-temurin:21-jdk-alpine AS builder
+WORKDIR /build
+COPY backend/mvnw backend/mvnw
+COPY backend/.mvn backend/.mvn
+COPY backend/pom.xml backend/pom.xml
+COPY backend/common-events/pom.xml backend/common-events/pom.xml
+COPY backend/api-gateway/pom.xml backend/api-gateway/pom.xml
+COPY backend/core-service/pom.xml backend/core-service/pom.xml
+COPY backend/async-worker-service/pom.xml backend/async-worker-service/pom.xml
+COPY backend/ai-service/pom.xml backend/ai-service/pom.xml
+RUN sed -i 's/\r$//' backend/mvnw && chmod +x backend/mvnw
+COPY backend/common-events/src backend/common-events/src
+COPY backend/api-gateway/src backend/api-gateway/src
+WORKDIR /build/backend
+RUN ./mvnw -B clean package -DskipTests -pl common-events,api-gateway
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=builder /build/backend/api-gateway/target/api-gateway-*.jar /app/app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-Xms64m", "-Xmx160m", "-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=96m", "-jar", "/app/app.jar"]
