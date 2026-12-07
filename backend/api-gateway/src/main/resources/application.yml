@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -24,6 +24,9 @@ spring:
             allowedOriginPatterns:
               - "http://localhost:5173"
               - "http://localhost:3000"
+              - "https://*.vercel.app"
+              - "https://*.hf.space"
+              - "${CORS_EXTRA_ORIGIN:http://localhost:5173}"
             allowedMethods:
               - GET
               - POST
