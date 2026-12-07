@@ -4,6 +4,12 @@
 
 TicketDrop AI is a production-grade **Java 21 / Spring Boot 3.4 / React 19** distributed event ticketing platform engineered for high-contention flash drops, anti-scalper fan protection, real-time seat synchronization, and AI-powered discovery & dynamic pricing.
 
+### Live Deployment
+* **Web App (Vercel):** https://ticketdrop-ai.vercel.app *(Custom Domain: `https://ticketdrop-ai.is-a.dev`)*
+* **API Gateway (Render Docker Microservices):** https://ticketdrop-api-gateway.onrender.com
+* **Cloud Data Layer:** **NeonDB** (PostgreSQL) + **Redis Cloud**
+* *Note: Backend microservices run on Render Free Tier containers — the very first request after 15 minutes of inactivity may take ~30–45 seconds to cold-start.*
+
 ---
 
 ## Core Engineering Highlights
